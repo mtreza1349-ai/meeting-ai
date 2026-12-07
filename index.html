@@ -20,7 +20,7 @@
         <!-- هدر -->
         <header class="border-b pb-4 mb-6 text-center">
             <h1 class="text-2xl md:text-3xl font-bold text-blue-700 amiri-text">پیاده‌سازی و گزارش‌گیری هوشمند صوت جلسه</h1>
-            <p class="text-sm text-slate-500 mt-1">فایل صوتی جلسه را بارگذاری کنید تا متن کامل و گزارش خبری آن آماده شود.</p><p class="text-xs text-slate-500 mt-1">نسخه ۳ | فایل حجیم، تقویت میکروفون و گزارش کامل پاراگرافی</p>
+            <p class="text-sm text-slate-500 mt-1">صدا را با ضبط‌کننده اصلی سامسونگ ثبت کنید و فایل را برای پیاده‌سازی کامل و گزارش خبری انتخاب کنید.</p><p class="text-xs text-slate-500 mt-1">نسخه ۴ | ضبط با Samsung Voice Recorder و گزارش کامل پاراگرافی</p>
         </header>
 
         <!-- تنظیمات کلید API -->
@@ -32,15 +32,40 @@
 
         <!-- آپلود فایل صوتی -->
         <div class="space-y-4 mb-6">
+            <section id="samsungRecorder" class="rounded-xl border border-blue-200 bg-blue-50 p-4 space-y-3">
+                <h2 class="amiri-text text-2xl text-blue-800">ضبط با Samsung Voice Recorder (روش اصلی)</h2>
+                <p class="text-sm leading-loose">برای ثبت صدای طبیعی جلسه، از ضبط‌کننده اصلی سامسونگ استفاده کنید. فایل اصلی بدون فشرده‌سازی مجدد یا تقویت مصنوعی برای پردازش انتخاب می‌شود.</p>
+                <a class="block text-center bg-blue-700 text-white rounded-lg p-3" href="intent:#Intent;action=android.provider.MediaStore.RECORD_SOUND;package=com.sec.android.app.voicenote;end">تلاش برای باز کردن ضبط‌کننده سامسونگ</a>
+                <p class="text-xs leading-relaxed text-slate-600">اگر دکمه بالا برنامه را باز نکرد، از فهرست برنامه‌های گوشی Voice Recorder را باز کنید؛ مرورگر اجازه کنترل مستقیم ضبط‌کننده سامسونگ را ندارد.</p>
+                <a href="https://galaxystore.samsung.com/detail/com.sec.android.app.voicenote" target="_blank" rel="noopener noreferrer" class="block text-blue-700 underline text-sm">صفحه رسمی Samsung Voice Recorder در Galaxy Store</a>
+                <details open class="bg-white rounded-lg border border-blue-100 p-3">
+                    <summary class="cursor-pointer text-blue-900">تنظیمات پیشنهادی برای ضبط جلسات</summary>
+                    <p class="text-xs text-slate-600 mt-2">در Voice Recorder ← Menu ← Settings این موارد را یک بار تنظیم کنید:</p>
+                    <dl class="text-sm space-y-2 mt-3">
+                        <div class="flex justify-between gap-2"><dt>حالت ضبط جلسه چندنفره</dt><dd dir="ltr">Standard</dd></div>
+                        <div class="flex justify-between gap-2"><dt>کیفیت ضبط</dt><dd dir="ltr">High</dd></div>
+                        <div class="flex justify-between gap-2"><dt>ضبط استریو (در حالت Standard)</dt><dd dir="ltr">On</dd></div>
+                        <div class="flex justify-between gap-2"><dt>مسدودکردن تماس هنگام ضبط (در صورت تمایل)</dt><dd dir="ltr">On</dd></div>
+                        <div class="flex justify-between gap-2"><dt>مصاحبه رودررو با دو نفر</dt><dd dir="ltr">Interview</dd></div>
+                    </dl>
+                    <p class="text-xs text-slate-600 mt-3 leading-relaxed">برای جلوگیری از قطع ضبط هنگام خاموش شدن صفحه: تنظیمات گوشی ← Apps ← Voice Recorder ← Battery ← Unrestricted. برای جلسه چندنفره، گوشی را در مرکز میز بگذارید و دهانه میکروفون‌ها را نپوشانید. هدست بلوتوث را در صورت عدم نیاز قطع کنید.</p>
+                    <a href="https://www.samsung.com/us/support/answer/ANS10000942/" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline text-xs">راهنمای رسمی سامسونگ</a>
+                </details>
+                <p class="text-sm leading-loose">پس از توقف و ذخیره ضبط در سامسونگ، به همین صفحه بازگردید و فایل صوتی را از حافظه گوشی انتخاب کنید.</p>
+                <button id="samsungImport" type="button" class="w-full bg-emerald-700 text-white rounded-lg p-3" onclick="document.getElementById('audioFile').click()">انتخاب فایل ضبط‌شده سامسونگ</button>
+                <p id="selectedAudioInfo" role="status" class="text-sm text-slate-700 break-all"></p>
+                <audio id="selectedAudioPreview" controls preload="metadata" class="w-full hidden"></audio>
+                <p class="text-xs text-slate-600">انتخاب فایل به‌تنهایی آن را ارسال نمی‌کند. ارسال به Gemini فقط پس از فشردن دکمه پردازش آغاز می‌شود.</p>
+            </section>
             <div>
                 <label class="block text-sm font-semibold text-slate-700 mb-2">انتخاب فایل صوتی جلسه (MP3, WAV, M4A):</label>
-                <input type="file" id="audioFile" accept="audio/*" 
+                <input type="file" id="audioFile" accept="audio/*,.m4a,.mp3,.wav,.aac,.flac,.ogg,.webm,.mp4" 
                     class="w-full p-3 text-sm border border-slate-300 rounded-xl bg-slate-50 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
                 <p class="text-xs text-slate-500 mt-2">فایل‌های حجیم بدون تقسیم دستی از مسیر Files API گوگل ارسال می‌شوند. فایل صوتی در GitHub منتشر نمی‌شود.</p>
             </div>
 
-            <section class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                <h2 class="amiri-text text-xl text-blue-800">ضبط مستقیم صدای جلسه با میکروفون</h2>
+            <details class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <summary class="amiri-text text-xl text-blue-800 cursor-pointer">ضبط مستقیم در مرورگر (روش جایگزین)</summary>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" id="micStart" onclick="startMic()" class="bg-blue-600 text-white px-4 py-2 rounded-lg">شروع ضبط</button>
                     <button type="button" id="micStop" onclick="stopMic()" disabled class="bg-red-600 disabled:opacity-40 text-white px-4 py-2 rounded-lg">توقف ضبط</button>
@@ -54,7 +79,7 @@
                 <audio id="micPreview" controls class="w-full hidden"></audio>
                 <a id="micSave" class="hidden text-blue-700 underline text-sm" download>ذخیره فایل ضبط‌شده</a>
                 <p class="text-xs text-slate-500">پس از توقف، صدای ضبط‌شده برای پردازش انتخاب می‌شود. در صورت عدم دسترسی، با برنامه ضبط صدای گوشی ضبط کنید و فایل را از بخش بالا انتخاب کنید.</p>
-            </section>
+            </details>
 
             <button onclick="processAudioMeeting()" id="submitBtn"
                 class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3.5 rounded-xl transition shadow-lg shadow-blue-100 flex items-center justify-center gap-2">
@@ -105,7 +130,7 @@
         let fullJournalResult = "";
 
 
-        let recordedFile = null, recorder = null, micStream = null, previewURL = null;
+        let recordedFile = null, recorder = null, micStream = null, previewURL = null, selectedFileURL = null;
         let micTimer = null, micStarted = 0, recordingPending = false;
         let audioContext = null, amplifiedStream = null, gainNode = null, analyser = null, levelFrame = null;
         const el = id => document.getElementById(id);
@@ -220,6 +245,7 @@
                     if (!blob.size) { micMessage('هیچ صدایی ضبط نشد. دوباره تلاش کنید.'); return; }
                     recordedFile = new File([blob], 'meeting-'+Date.now()+'.'+ext, {type});
                     el('audioFile').value = '';
+                    showSelectedAudio(null);
                     if (previewURL) URL.revokeObjectURL(previewURL);
                     previewURL = URL.createObjectURL(recordedFile);
                     el('micPreview').src = previewURL; el('micPreview').classList.remove('hidden');
@@ -234,8 +260,21 @@
             } catch (error) { releaseMic(); micMessage(micError(error)); }
         }
         function stopMic() { if (recorder && recorder.state !== 'inactive') { el('micStop').disabled = true; recorder.stop(); } }
+        function showSelectedAudio(file){
+            const player=el('selectedAudioPreview');
+            player.pause(); player.removeAttribute('src'); player.load();
+            if(selectedFileURL){URL.revokeObjectURL(selectedFileURL);selectedFileURL=null;}
+            if(!file){player.classList.add('hidden');el('selectedAudioInfo').textContent='';return;}
+            selectedFileURL=URL.createObjectURL(file);
+            player.src=selectedFileURL;player.classList.remove('hidden');
+            el('selectedAudioInfo').textContent=file.name+' | '+(file.size/1048576).toLocaleString('fa-IR',{maximumFractionDigits:2})+' مگابایت | فایل اصلی، آماده پردازش';
+        }
         el('audioFile').addEventListener('change', () => {
-            if (el('audioFile').files.length) { recordedFile = null; micMessage('فایل بارگذاری‌شده برای پردازش انتخاب شد.'); }
+            if (el('audioFile').files.length) {
+                recordedFile = null;
+                showSelectedAudio(el('audioFile').files[0]);
+                micMessage('فایل اصلی برای پردازش انتخاب شد.');
+            }
         });
         const initialMicIssue = micEnvironment();
         micMessage(initialMicIssue || 'برای فعال‌سازی میکروفون، دکمه بررسی دسترسی یا شروع ضبط را بزنید.');
@@ -309,7 +348,7 @@
             fullTranscriptResult='';fullJournalResult='';
             el('transcriptText').textContent='';el('journalText').textContent='';
             el('resultContainer').classList.add('hidden');
-            el('micStart').disabled=true;el('micCheck').disabled=true;el('audioFile').disabled=true;el('submitBtn').disabled=true;
+            el('micStart').disabled=true;el('micCheck').disabled=true;el('audioFile').disabled=true;el('samsungImport').disabled=true;el('submitBtn').disabled=true;
             el('loading').classList.remove('hidden');
             try {
                 const mime=audioMime(file);
@@ -340,7 +379,7 @@
                     try{const del=await fetch(API_ROOT+'/v1beta/'+uploadedName,{method:'DELETE',headers:{'x-goog-api-key':key}});if(!del.ok&&del.status!==404)cleanupFailed=true;}catch(_){cleanupFailed=true;}
                 }
                 el('loading').classList.add('hidden');el('submitBtn').disabled=false;
-                el('micStart').disabled=false;el('micCheck').disabled=false;el('audioFile').disabled=false;
+                el('micStart').disabled=false;el('micCheck').disabled=false;el('audioFile').disabled=false;el('samsungImport').disabled=false;
                 if(cleanupFailed)alert('حذف فایل موقت از Gemini تأیید نشد. فایل‌های Files API طبق سیاست گوگل معمولاً پس از ۴۸ ساعت منقضی می‌شوند.');
             }
         }
